@@ -7,6 +7,22 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from openai import OpenAI
 from app import classify
+import re
+
+def llm_client():
+    url=os.getenv("LOCAL_LLM_URL")
+    return OpenAI(base_url=url,api_key="local",timeout=120,max_retries=0) if url else OpenAI(timeout=30,max_retries=2)
+
+def llm_model():
+    return os.getenv("OPENAI_MODEL","qwen2.5:3b" if os.getenv("LOCAL_LLM_URL") else "gpt-4.1-mini")
+
+def local_ticket(message):
+    words=set(re.findall(r"\w+",message.lower()))
+    groups={"billing":{"refund","invoice","payment","charge"},"technical":{"error","bug","broken","login","crash"},"sales":{"price","quote","purchase","demo"}}
+    category=max(groups,key=lambda k:len(words & groups[k]))
+    if not words & groups[category]: category="other"
+    return {"category":category,"priority":"high" if words & {"urgent","outage","critical"} else "normal","summary":message[:240],"draft_reply":"Thank you for contacting us. We have received your request and will review it.","mode":"rules"}
+
 
 app=FastAPI(title="AI Automation Studio")
 def db():
@@ -30,13 +46,15 @@ def health():
 
 @app.post("/jobs")
 def create(request:Request):
-    if not os.getenv("OPENAI_API_KEY"):
-        raise HTTPException(503,"Configure OPENAI_API_KEY on the server")
+    if not os.getenv("OPENAI_API_KEY") and not os.getenv("LOCAL_LLM_URL"):
+        return save_payload(local_ticket(request.message))
     try:
-        ticket=classify(OpenAI(timeout=30,max_retries=2),os.getenv("OPENAI_MODEL","gpt-4.1-mini"),request.message)
+        ticket=classify(llm_client(),llm_model(),request.message)
     except Exception as exc:
         raise HTTPException(502,"AI request failed; check model and API configuration") from exc
-    payload=ticket.model_dump()
+    return save_payload(ticket.model_dump())
+
+def save_payload(payload):
     with db() as con:
         job=con.execute("INSERT INTO jobs(payload) VALUES (?)",(json.dumps(payload),)).lastrowid
     return {"id":job,"decision":"pending",**payload}
@@ -83,8 +101,8 @@ def ask(request:Request):
     hits=knowledge.search(knowledge_path(),request.message)
     if not hits:
         return {"answer":"No relevant passages found.","sources":[]}
-    if not os.getenv("OPENAI_API_KEY"):
-        raise HTTPException(503,"Configure OPENAI_API_KEY")
+    if not os.getenv("OPENAI_API_KEY") and not os.getenv("LOCAL_LLM_URL"):
+        return {"answer":"Retrieved excerpts (no generative model):\n"+"\n".join(f"[{h['id']}] {h['text']}" for h in hits),"sources":hits,"mode":"extractive"}
     try:
         return knowledge.answer(OpenAI(timeout=30,max_retries=2),os.getenv("OPENAI_MODEL","gpt-4.1-mini"),request.message,hits)
     except Exception as exc:
