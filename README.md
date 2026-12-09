@@ -55,3 +55,9 @@ Available for Python automation, AI workflow integration, reporting, scraping an
 
 ### Keyless operation
 No paid API is required for local image/video detection, document retrieval, rule-based ticket triage or helpdesk administration. Telegram messaging itself requires a bot token. Local generative model integration is not yet verified.
+
+## Verified browser demonstrations
+
+[Download actual application screenshots from the successful GitHub Actions run](https://github.com/fl77ex/python-automation-portfolio/actions/runs/48258145246) (Artifacts → portfolio-screenshots; GitHub sign-in may be required). Screenshots were captured from locally running applications with Chromium, using demonstration data. Artifacts expire; rerun the Portfolio screenshots workflow to regenerate them.
+
+[Successful three-container startup checks](https://github.com/fl77ex/python-automation-portfolio/actions/runs/48257823262).
