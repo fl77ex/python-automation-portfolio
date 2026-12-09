@@ -1,0 +1,49 @@
+name: Portfolio screenshots
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/screenshots.yml'
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HELPDESK_PASSWORD: screenshot-demo
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose.studios.yml up -d --build
+      - run: |
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8001/health
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8002/health
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 --max-time 10 -u admin:screenshot-demo http://localhost:8003/api/stats
+      - run: |
+          docker compose -f compose.studios.yml exec -T helpdesk python -c "from app import save; save(1001,'Demo: Please update my delivery address.','/data/leads.db'); save(1002,'Demo: I need a copy of my invoice.','/data/leads.db')"
+          curl -fsS -H 'Content-Type: application/json' -d '{"message":"Please send my invoice"}' http://localhost:8002/jobs
+      - run: |
+          npm install playwright
+          npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p screenshots
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const [name,port] of [['vision',8001],['automation',8002],['helpdesk',8003]]){
+              const context=await browser.newContext({viewport:{width:1440,height:1000},...(port===8003?{httpCredentials:{username:'admin',password:'screenshot-demo'}}:{})});
+              const page=await context.newPage();
+              const response=await page.goto('http://localhost:'+port);
+              if(!response.ok()) throw Error(name+' HTTP '+response.status());
+              await page.waitForLoadState('networkidle');
+              await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});
+              await context.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-screenshots
+          path: screenshots/
+      - if: always()
+        run: docker compose -f compose.studios.yml down -v
