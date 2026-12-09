@@ -1,0 +1,22 @@
+name: Real YOLO inference
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ai-vision-inspection/**'
+      - '.github/workflows/vision.yml'
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RUN_VISION_INFERENCE: '1'
+      YOLO_CONFIG_DIR: /tmp/ultralytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r ai-vision-inspection/requirements.txt pytest
+      - run: python -m pytest -q ai-vision-inspection/tests/test_inference.py
