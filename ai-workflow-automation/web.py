@@ -55,3 +55,37 @@ def decide(job:int,request:Decision):
     if not changed:
         raise HTTPException(409,"Job missing or already reviewed")
     return {"id":job,"decision":request.decision}
+
+from fastapi import UploadFile, File
+import knowledge
+
+def knowledge_path():
+    return os.getenv("KNOWLEDGE_DB","knowledge.db")
+
+@app.post("/documents")
+def documents(file:UploadFile=File(...)):
+    data=file.file.read(5000001)
+    if len(data)>5000000:
+        raise HTTPException(413,"Maximum document size: 5 MB")
+    name=Path(file.filename or "document").name
+    try:
+        count=knowledge.ingest(knowledge_path(),name,knowledge.extract(data,name))
+    except Exception as exc:
+        raise HTTPException(422,"Could not extract document text") from exc
+    return {"source":name,"chunks":count}
+
+@app.post("/knowledge/search")
+def search(request:Request):
+    return {"sources":knowledge.search(knowledge_path(),request.message)}
+
+@app.post("/knowledge/ask")
+def ask(request:Request):
+    hits=knowledge.search(knowledge_path(),request.message)
+    if not hits:
+        return {"answer":"No relevant passages found.","sources":[]}
+    if not os.getenv("OPENAI_API_KEY"):
+        raise HTTPException(503,"Configure OPENAI_API_KEY")
+    try:
+        return knowledge.answer(OpenAI(timeout=30,max_retries=2),os.getenv("OPENAI_MODEL","gpt-4.1-mini"),request.message,hits)
+    except Exception as exc:
+        raise HTTPException(502,"AI request failed") from exc
