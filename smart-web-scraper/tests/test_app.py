@@ -9,3 +9,8 @@ def test_extract():
 
 def test_incomplete():
     assert app.extract('<div class="product"><b class="name">Item</b></div>') == []
+
+
+def test_custom_selectors():
+    html='<article><h2>Blue <em>shirt</em></h2><strong>20</strong></article>'
+    assert app.extract(html,"article","h2","strong")==[("Blue shirt","20")]
