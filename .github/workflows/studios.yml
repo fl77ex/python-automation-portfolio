@@ -1,0 +1,28 @@
+name: Studio container smoke tests
+on:
+  push:
+    paths:
+      - 'compose.studios.yml'
+      - 'ai-vision-inspection/**'
+      - 'ai-workflow-automation/**'
+      - 'business-telegram-bot/**'
+      - '.github/workflows/studios.yml'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HELPDESK_PASSWORD: ci-test-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose.studios.yml up -d --build
+      - name: Check HTTP endpoints
+        run: |
+          curl --retry 30 --retry-connrefused --retry-delay 2 --fail http://localhost:8001/health
+          curl --retry 30 --retry-connrefused --retry-delay 2 --fail http://localhost:8002/health
+          curl --retry 30 --retry-connrefused --retry-delay 2 --fail -u admin:ci-test-only http://localhost:8003/api/stats
+      - if: always()
+        run: docker compose -f compose.studios.yml logs
+      - if: always()
+        run: docker compose -f compose.studios.yml down -v

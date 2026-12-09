@@ -1,0 +1,35 @@
+services:
+  vision:
+    build: ./ai-vision-inspection
+    ports:
+      - "127.0.0.1:8001:8000"
+  automation:
+    build: ./ai-workflow-automation
+    ports:
+      - "127.0.0.1:8002:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - automation-data:/data
+  helpdesk:
+    build: ./business-telegram-bot
+    ports:
+      - "127.0.0.1:8003:8000"
+    environment:
+      HELPDESK_PASSWORD: ${HELPDESK_PASSWORD:?Set HELPDESK_PASSWORD}
+      BOT_DB: /data/leads.db
+    volumes:
+      - helpdesk-data:/data
+  telegram:
+    profiles: ["telegram"]
+    build: ./business-telegram-bot
+    command: ["python","app.py"]
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      ADMIN_IDS: ${ADMIN_IDS:-}
+      BOT_DB: /data/leads.db
+    volumes:
+      - helpdesk-data:/data
+volumes:
+  automation-data:
+  helpdesk-data:

@@ -16,3 +16,22 @@ Eight independent demonstration projects, not client case studies.
 ## Interactive Automation Lab
 
 Run `docker compose up --build` from the repository root, then open http://localhost:8000. Four projects can be exercised via a local web UI with file uploads. [Dashboard instructions](dashboard/README.md).
+
+## Flagship studios
+
+| Application | Local URL | Features |
+|---|---|---|
+| [AI Vision Studio](ai-vision-inspection/) | http://localhost:8001 | Image detection, video tracking, downloadable reports |
+| [AI Automation Studio](ai-workflow-automation/) | http://localhost:8002 | Ticket triage, human review, document retrieval and grounded answers |
+| [Business Helpdesk](business-telegram-bot/) | http://localhost:8003 | Authenticated ticket dashboard, statistics, CSV export |
+
+Start all three with Docker Compose:
+
+```bash
+export HELPDESK_PASSWORD='replace-with-a-strong-password'
+docker compose -f compose.studios.yml up --build
+```
+
+Set OPENAI_API_KEY for AI-generated answers. Document search works without it. To enable the Telegram bot, set BOT_TOKEN and ADMIN_IDS, then add `--profile telegram` before `up`. Helpdesk username: admin. All ports bind to localhost; these are local demos, not public production deployments.
+
+[Automated checks](https://github.com/fl77ex/python-automation-portfolio/actions)
