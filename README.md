@@ -6,11 +6,33 @@ I build Python automation, AI-assisted workflows, data processing tools and Dock
 
 ## Featured applications
 
-| Project | Business use | Technology |
-|---|---|---|
-| [AI Automation Studio](ai-workflow-automation/) | Search internal documents, draft support replies, review AI output | FastAPI, OpenAI, SQLite, PDF |
-| [AI Vision Studio](ai-vision-inspection/) | Detect objects in images and track objects in video | YOLO, OpenCV, FastAPI |
-| [Business Helpdesk](business-telegram-bot/) | Collect customer inquiries and manage support tickets | Telegram, SQLite, FastAPI |
+### 01 · AI Automation Studio
+
+Document search, customer support triage and human approval workflows. Local rule-based mode requires no API key.
+
+![AI Automation Studio — actual browser screenshot](docs/screenshots/automation.png)
+
+[Source code and setup](ai-workflow-automation/)
+
+---
+
+### 02 · AI Vision Studio
+
+Object detection in images and video tracking with downloadable annotated output and structured reports.
+
+![AI Vision Studio — actual browser screenshot](docs/screenshots/vision.png)
+
+[Source code and setup](ai-vision-inspection/)
+
+---
+
+### 03 · Business Helpdesk
+
+Customer ticket dashboard with statistics, status management and CSV export.
+
+![Business Helpdesk — actual browser screenshot](docs/screenshots/helpdesk.png)
+
+[Source code and setup](business-telegram-bot/)
 
 ## Try the applications locally
 
