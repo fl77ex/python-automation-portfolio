@@ -1,12 +1,5 @@
 # Competitor Price Monitor
 
-Compare price snapshots and report changes using SQLite.
+Persistent SQLite price tracking with validated CSV imports, change history, configurable absolute alert threshold and CSV history export. All prices must use a common currency. No automatic website fetching; pair with an authorized data collection workflow.
 
-## Setup
-Python 3.11+ recommended. Create a virtual environment and run `pip install -r requirements.txt`.
-
-## Demo
-Run `python app.py day1.csv` then `python app.py day2.csv`. The second run prints changed prices. Input prices must share a currency; schedule externally if needed.
-
-## Scope
-Independent demonstration project by Alex K (portfolio owner). Not a claimed client engagement. Review security, privacy, error handling and deployment requirements before production use.
+Run `python app.py day1.csv` then `python app.py day2.csv --threshold 1 --history history.csv`. The database retains previous prices and timestamped changes. Schedule the CLI externally for recurring imports.

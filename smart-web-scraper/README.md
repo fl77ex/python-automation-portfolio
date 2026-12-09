@@ -1,12 +1,9 @@
-# Smart Web Scraper
+# Configurable Web Scraper
 
-Extract product names and prices from HTML into CSV.
+Extract products from local HTML or authorized public websites. Supports configurable CSS selectors, same-origin pagination via rel=next, robots.txt checks, request timeout, crawl delay, deduplication and CSV/JSON export.
 
-## Setup
-Python 3.11+ recommended. Create a virtual environment and run `pip install -r requirements.txt`.
+Install: `pip install -r requirements.txt`.
 
-## Demo
-Run `python app.py sample.html products.csv`. The demo uses local HTML; adapt selectors to authorized websites and respect their access rules.
+Local demo: `python app.py sample.html products.csv`.
 
-## Scope
-Independent demonstration project by Alex K (portfolio owner). Not a claimed client engagement. Review security, privacy, error handling and deployment requirements before production use.
+Website mode: `python app.py https://example.com/catalog products.json --url --pages 3 --product .product --name .name --price .price` (replace example with an authorized site and matching selectors). No browser JavaScript execution or authentication. Use only as a trusted local CLI, not an unrestricted public URL-fetching service.

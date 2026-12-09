@@ -1,12 +1,5 @@
 # Excel Report Automation
 
-Convert sales CSV into a formatted Excel summary by category.
+Generate a formatted workbook from CSV with category totals, detailed transactions, filters, frozen headers, numeric formatting and a category chart. Category strings are stored as literal text rather than Excel formulas. Use a single currency per file.
 
-## Setup
-Python 3.11+ recommended. Create a virtual environment and run `pip install -r requirements.txt`.
-
-## Demo
-Run `python app.py sales.csv report.xlsx`. Amounts must use a common currency.
-
-## Scope
-Independent demonstration project by Alex K (portfolio owner). Not a claimed client engagement. Review security, privacy, error handling and deployment requirements before production use.
+Install `pip install -r requirements.txt`. Run `python app.py sales.csv report.xlsx`.
