@@ -59,3 +59,19 @@ Demonstration project / Proyecto de demostración / Демонстрационн
 **RU:** ETL-конвейер с валидацией и сохранением данных.
 
 Demonstration project / Proyecto de demostración / Демонстрационный проект.
+
+## AI Vision Inspection
+
+**EN:** Computer vision object detection with YOLO, OpenCV and structured reports.
+
+**ES:** Detección de objetos con YOLO, OpenCV e informes estructurados.
+
+**RU:** Компьютерное зрение, детекция объектов YOLO и структурированные отчёты.
+
+## AI Workflow Automation
+
+**EN:** LLM-powered ticket classification, summarization and reply drafts for human review.
+
+**ES:** Clasificación y resumen de solicitudes con IA y borradores para revisión humana.
+
+**RU:** ИИ-классификация заявок, резюме и черновики ответов с проверкой человеком.
