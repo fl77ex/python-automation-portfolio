@@ -31,7 +31,7 @@ On PowerShell, use `$env:HELPDESK_PASSWORD = "replace-with-a-strong-password"` i
 | Automation | http://localhost:8002 | Upload a TXT file containing a sample refund policy, search for refunds, inspect retrieved passages. |
 | Helpdesk | http://localhost:8003 | Log in as admin with your configured password, inspect statistics and export tickets. |
 
-Vision may download model weights on first use. AI-generated answers and ticket classification require OPENAI_API_KEY. Text retrieval does not. Live Telegram intake requires BOT_TOKEN and ADMIN_IDS; enable with `docker compose -f compose.studios.yml --profile telegram up --build`. Use synthetic data for demonstrations.
+Vision may download model weights on first use. Automation defaults to keyless rule-based ticket classification and extractive document answers. Optional OpenAI generation requires an API key. Live Telegram intake requires BOT_TOKEN and ADMIN_IDS; enable with `docker compose -f compose.studios.yml --profile telegram up --build`. Use synthetic data for demonstrations.
 
 ## Additional automation projects
 
@@ -52,3 +52,6 @@ These are local demonstration applications, not audited production systems. Docu
 ## Work with me
 
 Available for Python automation, AI workflow integration, reporting, scraping and containerized API development. Contact: alejoksk@gmail.com.
+
+### Keyless operation
+No paid API is required for local image/video detection, document retrieval, rule-based ticket triage or helpdesk administration. Telegram messaging itself requires a bot token. Local generative model integration is not yet verified.
