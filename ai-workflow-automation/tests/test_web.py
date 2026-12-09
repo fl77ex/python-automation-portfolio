@@ -13,7 +13,8 @@ def test_workflow(tmp_path,monkeypatch):
     spec.loader.exec_module(web)
     client=TestClient(web.app)
     assert client.get("/").status_code==200
-    assert client.post("/jobs",json={"message":"test"}).status_code==503
+    monkeypatch.delenv("LOCAL_LLM_URL",raising=False)
+    assert client.post("/jobs",json={"message":"refund"}).json()["mode"]=="rules"
     monkeypatch.setenv("OPENAI_API_KEY","test")
     monkeypatch.setattr(web,"OpenAI",Mock())
     monkeypatch.setattr(web,"classify",lambda *a: Mock(model_dump=lambda:{"category":"technical","priority":"normal","summary":"Test","draft_reply":"Reply"}))
