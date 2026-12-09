@@ -1,12 +1,3 @@
-# Business Telegram Bot
+# Business Telegram Helpdesk
 
-A Telegram bot that collects customer inquiries in SQLite.
-
-## Setup
-Python 3.11+ recommended. Create a virtual environment and run `pip install -r requirements.txt`.
-
-## Demo
-Set BOT_TOKEN in your environment, then run `python app.py`. Send /start and a message to your bot. Use a test bot; inquiries are stored locally in leads.db.
-
-## Scope
-Independent demonstration project by Alex K (portfolio owner). Not a claimed client engagement. Review security, privacy, error handling and deployment requirements before production use.
+Private-chat ticket intake, persistent ticket IDs, customer ticket history, administrator queue and closing tickets. Set BOT_TOKEN and optional ADMIN_IDS (comma-separated numeric Telegram user IDs). Install requirements and run `python app.py`. Commands: /start, /tickets; administrators: /queue, /close ID. BOT_DB optionally sets the database path. Store the database securely; it contains customer messages. No external CRM integration.

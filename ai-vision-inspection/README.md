@@ -1,9 +1,3 @@
 # AI Vision Inspection
 
-Computer vision demonstration using YOLO and OpenCV. Detects common objects in an image, draws bounding boxes and exports labels, confidence scores and coordinates to JSON.
-
-## Run
-Python 3.11 recommended. Install dependencies with `pip install -r requirements.txt`, then run `python app.py your-image.jpg --output output`. Supply your own image. The default pretrained weights may download on first use; alternatively provide local weights with `--weights`.
-
-## Business applications
-Inventory counting, visual inspection prototypes and image analytics. Custom defect detection requires suitable labeled data and model validation. This demo is not a validated industrial inspection system. Review Ultralytics AGPL/enterprise licensing before commercial deployment.
+YOLO/OpenCV object detection for images and local videos. Image mode: `python app.py image.jpg --output output`. Video mode: `python video.py input.mp4 annotated.mp4 --max-frames 300`. Produces annotated video and per-frame JSONL detections with labels, confidence and bounding boxes. Install requirements first. Pretrained weights may download on first run. Counts are detections per frame, not unique tracked objects. Custom defect detection requires training and validation. Review Ultralytics licensing before commercial deployment.

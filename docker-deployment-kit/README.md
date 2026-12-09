@@ -1,12 +1,3 @@
 # Docker Deployment Kit
 
-Containerized FastAPI service with health endpoint and non-root runtime.
-
-## Setup
-Python 3.11+ recommended. Create a virtual environment and run `pip install -r requirements.txt`.
-
-## Demo
-Run `docker compose up --build`, then open http://localhost:8000/docs or `/health`. Stop with `docker compose down`. Docker is required.
-
-## Scope
-Independent demonstration project by Alex K (portfolio owner). Not a claimed client engagement. Review security, privacy, error handling and deployment requirements before production use.
+FastAPI service with non-root Docker runtime, liveness and readiness endpoints, Prometheus-format uptime metric, validated JSON echo endpoint and Swagger documentation. Run `docker compose up --build` in this directory. Open http://localhost:8000/docs. Metrics: /metrics. This is a deployment reference service, not a production orchestration cluster.
