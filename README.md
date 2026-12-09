@@ -1,37 +1,54 @@
-# Alex K | Python, AI & Automation Portfolio
+# Alex K — Python, AI & Business Automation
 
-Spain · English / Spanish / Russian · $50/hour
+Spain · English / Spanish / Russian · $50/hour · alejoksk@gmail.com
 
-Eight independent demonstration projects, not client case studies.
+I build Python automation, AI-assisted workflows, data processing tools and Dockerized services. This repository contains eight independent demonstration projects, not paid client case studies.
 
-- [Business Telegram Bot](business-telegram-bot/README.md): A Telegram bot that collects customer inquiries in SQLite.
-- [Smart Web Scraper](smart-web-scraper/README.md): Extract product names and prices from HTML into CSV.
-- [Competitor Price Monitor](competitor-price-monitor/README.md): Compare price snapshots and report changes using SQLite.
-- [Excel Report Automation](excel-report-automation/README.md): Convert sales CSV into a formatted Excel summary by category.
-- [Docker Deployment Kit](docker-deployment-kit/README.md): Containerized FastAPI service with health endpoint and non-root runtime.
-- [Automated Data Pipeline](automated-data-pipeline/README.md): Validate JSON Lines records and upsert clean data into SQLite; quarantine invalid records.
-- [AI Vision Inspection](ai-vision-inspection/README.md): YOLO object detection, annotated images and JSON results.
-- [AI Workflow Automation](ai-workflow-automation/README.md): LLM-based ticket triage and structured reply drafts for human review.
+## Featured applications
 
-## Interactive Automation Lab
-
-Run `docker compose up --build` from the repository root, then open http://localhost:8000. Four projects can be exercised via a local web UI with file uploads. [Dashboard instructions](dashboard/README.md).
-
-## Flagship studios
-
-| Application | Local URL | Features |
+| Project | Business use | Technology |
 |---|---|---|
-| [AI Vision Studio](ai-vision-inspection/) | http://localhost:8001 | Image detection, video tracking, downloadable reports |
-| [AI Automation Studio](ai-workflow-automation/) | http://localhost:8002 | Ticket triage, human review, document retrieval and grounded answers |
-| [Business Helpdesk](business-telegram-bot/) | http://localhost:8003 | Authenticated ticket dashboard, statistics, CSV export |
+| [AI Automation Studio](ai-workflow-automation/) | Search internal documents, draft support replies, review AI output | FastAPI, OpenAI, SQLite, PDF |
+| [AI Vision Studio](ai-vision-inspection/) | Detect objects in images and track objects in video | YOLO, OpenCV, FastAPI |
+| [Business Helpdesk](business-telegram-bot/) | Collect customer inquiries and manage support tickets | Telegram, SQLite, FastAPI |
 
-Start all three with Docker Compose:
+## Try the applications locally
+
+Requires Docker with Compose. No hosting account is needed.
 
 ```bash
+git clone https://github.com/fl77ex/python-automation-portfolio.git
+cd python-automation-portfolio
 export HELPDESK_PASSWORD='replace-with-a-strong-password'
 docker compose -f compose.studios.yml up --build
 ```
 
-Set OPENAI_API_KEY for AI-generated answers. Document search works without it. To enable the Telegram bot, set BOT_TOKEN and ADMIN_IDS, then add `--profile telegram` before `up`. Helpdesk username: admin. All ports bind to localhost; these are local demos, not public production deployments.
+On PowerShell, use `$env:HELPDESK_PASSWORD = "replace-with-a-strong-password"` instead of export.
 
-[Automated checks](https://github.com/fl77ex/python-automation-portfolio/actions)
+| Demo | Address | Walkthrough |
+|---|---|---|
+| Vision | http://localhost:8001 | Upload a photo, run detection, download annotated image and JSON. Upload a short MP4 for tracking. |
+| Automation | http://localhost:8002 | Upload a TXT file containing a sample refund policy, search for refunds, inspect retrieved passages. |
+| Helpdesk | http://localhost:8003 | Log in as admin with your configured password, inspect statistics and export tickets. |
+
+Vision may download model weights on first use. AI-generated answers and ticket classification require OPENAI_API_KEY. Text retrieval does not. Live Telegram intake requires BOT_TOKEN and ADMIN_IDS; enable with `docker compose -f compose.studios.yml --profile telegram up --build`. Use synthetic data for demonstrations.
+
+## Additional automation projects
+
+- [Smart Web Scraper](smart-web-scraper/): structured product extraction, CSV/JSON export.
+- [Competitor Price Monitor](competitor-price-monitor/): price history and change detection.
+- [Excel Report Automation](excel-report-automation/): formatted spreadsheets and charts.
+- [Automated Data Pipeline](automated-data-pipeline/): validation, upserts and rejected-record handling.
+- [Docker Deployment Kit](docker-deployment-kit/): health, readiness and metrics endpoints.
+
+Run `docker compose up --build` separately to open the [Automation Lab](dashboard/) at http://localhost:8000.
+
+## Engineering and verification
+
+[GitHub Actions test results](https://github.com/fl77ex/python-automation-portfolio/actions) · Automated regression tests, real YOLO inference checks and container startup checks. See individual runs for actual status.
+
+These are local demonstration applications, not audited production systems. Document retrieval is lexical; scanned PDF OCR is not included. Live external API integrations require credentials. No public hosting is required or provided.
+
+## Work with me
+
+Available for Python automation, AI workflow integration, reporting, scraping and containerized API development. Contact: alejoksk@gmail.com.
