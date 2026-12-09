@@ -1,0 +1,2 @@
+# Automation Lab
+From repository root, run `docker compose up --build` or install `pip install -r dashboard/requirements.txt` and run `uvicorn dashboard.app:app`. Open http://localhost:8000. Sample inputs are in the four project directories. API docs at /docs. This local demo integrates four existing projects; Telegram and AI projects remain separate. No public deployment or authentication is provided.

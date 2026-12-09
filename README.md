@@ -12,3 +12,7 @@ Eight independent demonstration projects, not client case studies.
 - [Automated Data Pipeline](automated-data-pipeline/README.md): Validate JSON Lines records and upsert clean data into SQLite; quarantine invalid records.
 - [AI Vision Inspection](ai-vision-inspection/README.md): YOLO object detection, annotated images and JSON results.
 - [AI Workflow Automation](ai-workflow-automation/README.md): LLM-based ticket triage and structured reply drafts for human review.
+
+## Interactive Automation Lab
+
+Run `docker compose up --build` from the repository root, then open http://localhost:8000. Four projects can be exercised via a local web UI with file uploads. [Dashboard instructions](dashboard/README.md).
