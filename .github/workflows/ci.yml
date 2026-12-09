@@ -1,0 +1,17 @@
+name: Portfolio tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [business-telegram-bot, smart-web-scraper, competitor-price-monitor, excel-report-automation, docker-deployment-kit, automated-data-pipeline, ai-vision-inspection, ai-workflow-automation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r ${{ matrix.project }}/requirements.txt pytest httpx
+      - run: python -m compileall -q ${{ matrix.project }}
+      - run: python -m pytest -q ${{ matrix.project }}/tests
